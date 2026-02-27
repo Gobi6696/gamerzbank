@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "14858586721",
+    "project_id": "gamerzbank-4168f",
+    "storage_bucket": "gamerzbank-4168f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:14858586721:android:8af7f6ebfd06d83411b820",
+        "android_client_info": {
+          "package_name": "com.gobi.gamerzbank"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "14858586721-lqa3gnni385gck5arqmr1no7k2778qm7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gobi.gamerzbank",
+            "certificate_hash": "6a9732838e7664da6eb2c1d1710c60ff712e4397"
+          }
+        },
+        {
+          "client_id": "14858586721-qov5sqic9eflte1u3vsnpdcb7khqrcer.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDj1Jnyq7CxriOvT7Aj_Qu5xtY4F1RPJEU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "14858586721-qov5sqic9eflte1u3vsnpdcb7khqrcer.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
