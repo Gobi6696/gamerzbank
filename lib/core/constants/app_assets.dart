@@ -49,5 +49,8 @@ class AppAssets {
   static const String csk = '${_basePath}csk.png';
 
   // You can add more assets here as we go
+  static const String worldcup = '${_basePath}worldcup.png';
+  static const String userimage = '${_basePath}userimage.png';
+
   static const String googleIcon = '${_basePath}google_icon.png'; // Example
 }

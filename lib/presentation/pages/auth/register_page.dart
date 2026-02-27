@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
@@ -69,6 +70,8 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                   ),
                   validator: AppValidators.validatePhone,
+                  maxLength: 10,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 ),
                 const SizedBox(height: AppDimensions.sm),
                 const Align(

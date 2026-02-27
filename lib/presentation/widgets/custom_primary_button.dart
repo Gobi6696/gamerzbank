@@ -49,9 +49,11 @@ class CustomPrimaryButton extends StatelessWidget {
             : Text(
                 text,
                 style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  fontFamily: 'Roboto',
+                  fontSize: 16.77,
+                  fontWeight: FontWeight.w600,
+                  height: 23.96 / 16.77,
                 ),
               ),
       ),

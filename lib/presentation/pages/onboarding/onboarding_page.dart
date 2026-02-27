@@ -112,8 +112,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         height: 4,
                         decoration: BoxDecoration(
                           color: index == _currentPage
-                              ? AppColors.primary
-                              : Colors.grey,
+                              ? Colors.white
+                              : Colors.white.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),

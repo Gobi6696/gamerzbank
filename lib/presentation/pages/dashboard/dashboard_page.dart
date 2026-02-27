@@ -180,16 +180,13 @@ class DashboardPage extends StatelessWidget {
           Container(
             width: 36,
             height: 36,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.primary.withValues(alpha: 0.8),
-                  AppColors.primary,
-                ],
+              image: DecorationImage(
+                image: AssetImage(AppAssets.userimage),
+                fit: BoxFit.cover,
               ),
             ),
-            child: const Icon(Icons.person, color: Colors.black, size: 20),
           ),
           const SizedBox(width: AppDimensions.xs),
           Column(
@@ -214,24 +211,21 @@ class DashboardPage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: AppColors.secondary,
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.5),
-              ),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.account_balance_wallet_rounded,
-                  color: AppColors.primary,
+                  color: Colors.white,
                   size: 16,
                 ),
                 const SizedBox(width: 4),
                 const Text(
                   '₹200',
                   style: TextStyle(
-                    color: AppColors.primary,
+                    color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
                   ),
@@ -241,10 +235,14 @@ class DashboardPage extends StatelessWidget {
                   width: 18,
                   height: 18,
                   decoration: const BoxDecoration(
-                    color: AppColors.primary,
+                    color: Colors.white,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.add, color: Colors.black, size: 12),
+                  child: const Icon(
+                    Icons.add,
+                    color: AppColors.primary,
+                    size: 12,
+                  ),
                 ),
               ],
             ),
@@ -269,25 +267,41 @@ class DashboardPage extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
                   'Welcome to\nGamerz Bank',
                   style: TextStyle(
-                    color: AppColors.primary,
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w600,
+                    fontStyle: FontStyle.italic,
                     fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    height: 1.25,
+                    height: 22 / 24,
+                    color: AppColors.primary,
                   ),
                 ),
                 SizedBox(height: 6),
                 Text(
                   'One wallet. Endless wins.',
-                  style: TextStyle(color: Colors.white70, fontSize: 16),
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w400,
+                    fontStyle: FontStyle.italic,
+                    fontSize: 16,
+                    height: 22 / 16,
+                    color: Colors.white,
+                  ),
                 ),
                 SizedBox(height: 4),
                 Text(
                   '100% Secure and Trusted Platform...',
-                  style: TextStyle(color: Colors.white38, fontSize: 6),
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w400,
+                    fontStyle: FontStyle.italic,
+                    fontSize: 6,
+                    height: 22 / 6,
+                    color: Colors.white,
+                  ),
                 ),
               ],
             ),
@@ -301,13 +315,20 @@ class DashboardPage extends StatelessWidget {
               color: AppColors.secondary,
               border: Border.all(color: AppColors.primary, width: 2),
             ),
-            child: const Center(
-              child: Text(
-                'GB',
-                style: TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Image.asset(
+                  AppAssets.logo,
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stackTrace) => const Text(
+                    'GB',
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -524,7 +545,7 @@ class DashboardPage extends StatelessWidget {
                     MaterialPageRoute(
                       builder: (context) => const GameDetailPage(
                         title: 'Cricket',
-                        imagePath: AppAssets.enter2,
+                        imagePath: AppAssets.worldcup,
                       ),
                     ),
                   );

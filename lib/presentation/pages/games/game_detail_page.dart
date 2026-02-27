@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/utils/dimensions.dart';
 
 class GameDetailPage extends StatelessWidget {
@@ -141,37 +142,39 @@ class GameDetailPage extends StatelessWidget {
             ),
           ),
 
-          // GB Logo (Centralized)
-          const Text(
-            'GB',
-            style: TextStyle(
-              color: AppColors.primary,
-              fontWeight: FontWeight.bold,
-              fontSize: 24,
-              letterSpacing: 2,
+          Image.asset(
+            AppAssets.logo,
+            height: 26,
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) => const Text(
+              'GB',
+              style: TextStyle(
+                color: AppColors.primary,
+                fontWeight: FontWeight.bold,
+                fontSize: 24,
+                letterSpacing: 2,
+              ),
             ),
           ),
 
-          // Wallet Badge
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: AppColors.secondary,
+              color: const Color.fromARGB(255, 207, 170, 22),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.primary.withOpacity(0.3)),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.account_balance_wallet_rounded,
-                  color: AppColors.primary,
+                  color: Colors.white,
                   size: 14,
                 ),
                 const SizedBox(width: 6),
                 const Text(
                   '₹200',
                   style: TextStyle(
-                    color: AppColors.primary,
+                    color: Colors.white,
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
                   ),
@@ -181,10 +184,14 @@ class GameDetailPage extends StatelessWidget {
                   width: 16,
                   height: 16,
                   decoration: const BoxDecoration(
-                    color: AppColors.primary,
+                    color: Colors.white,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.add, color: Colors.black, size: 12),
+                  child: const Icon(
+                    Icons.add,
+                    color: AppColors.primary,
+                    size: 12,
+                  ),
                 ),
               ],
             ),
