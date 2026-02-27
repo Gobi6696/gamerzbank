@@ -32,7 +32,7 @@ class GamerzBankApp extends StatelessWidget {
             brightness: Brightness.dark,
             surface: AppColors.background,
           ),
-          textTheme: GoogleFonts.outfitTextTheme(ThemeData.dark().textTheme),
+          textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
           useMaterial3: true,
         ),
         home: const SplashPage(),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/utils/dimensions.dart';
@@ -55,32 +56,7 @@ class _CongratulationsPageState extends State<CongratulationsPage>
               // ── Gold Badge Icon ───────────────────────────
               ScaleTransition(
                 scale: _scaleAnim,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // Outer glow
-                    Container(
-                      width: 160,
-                      height: 160,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.primary.withValues(alpha: 0.12),
-                      ),
-                    ),
-                    // Badge shape
-                    CustomPaint(
-                      size: const Size(120, 120),
-                      painter: _BadgePainter(),
-                      child: const SizedBox(width: 120, height: 120),
-                    ),
-                    // Checkmark
-                    const Icon(
-                      Icons.check_rounded,
-                      size: 52,
-                      color: Colors.black87,
-                    ),
-                  ],
-                ),
+                child: Image.asset(AppAssets.ok, height: 110, width: 110),
               ),
 
               const SizedBox(height: AppDimensions.xl),
@@ -130,78 +106,4 @@ class _CongratulationsPageState extends State<CongratulationsPage>
       ),
     );
   }
-}
-
-/// Custom painter that draws a scalloped badge/seal shape filled with gold gradient
-class _BadgePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-    final r = size.width / 2;
-    const petals = 12;
-    const innerR = 0.80;
-    const outerBump = 0.12;
-
-    final path = Path();
-    for (int i = 0; i < petals * 2; i++) {
-      final angle = (i * 3.14159265358979 / petals) - 3.14159265358979 / 2;
-      final radius = r * (i.isEven ? 1.0 : (innerR - outerBump));
-      final x = cx + radius * _cos(angle);
-      final y = cy + radius * _sin(angle);
-      if (i == 0) {
-        path.moveTo(x, y);
-      } else {
-        path.lineTo(x, y);
-      }
-    }
-    path.close();
-
-    final paint = Paint()
-      ..shader = const LinearGradient(
-        colors: [Color(0xFFFFD95A), Color(0xFFD4A017)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: r));
-
-    canvas.drawPath(path, paint);
-  }
-
-  double _cos(double angle) => _trig(angle, true);
-  double _sin(double angle) => _trig(angle, false);
-
-  double _trig(double angle, bool isCos) {
-    // Dart's math is available, use dart:math via import at top
-    // Fallback inline: use Taylor series approximation for small-angle or just import dart:math
-    // Since we can't import inside painter, we use a simple approach
-    final normalized = angle % (2 * 3.14159265358979);
-    if (isCos) {
-      return _cosImpl(normalized);
-    } else {
-      return _sinImpl(normalized);
-    }
-  }
-
-  double _cosImpl(double x) {
-    double result = 1;
-    double term = 1;
-    for (int i = 1; i <= 10; i++) {
-      term *= -x * x / ((2 * i - 1) * (2 * i));
-      result += term;
-    }
-    return result;
-  }
-
-  double _sinImpl(double x) {
-    double result = x;
-    double term = x;
-    for (int i = 1; i <= 10; i++) {
-      term *= -x * x / ((2 * i) * (2 * i + 1));
-      result += term;
-    }
-    return result;
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

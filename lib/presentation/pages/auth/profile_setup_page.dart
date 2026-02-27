@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/utils/dimensions.dart';
@@ -58,24 +59,7 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
                     const SizedBox(height: AppDimensions.xxl),
 
                     // ── Icon ──────────────────────────────────
-                    Container(
-                      padding: const EdgeInsets.all(AppDimensions.lg),
-                      decoration: BoxDecoration(
-                        color: AppColors.secondary,
-                        borderRadius: BorderRadius.circular(
-                          AppDimensions.radiusLg,
-                        ),
-                        border: Border.all(
-                          color: AppColors.primary.withValues(alpha: 0.3),
-                          width: 1,
-                        ),
-                      ),
-                      child: const Icon(
-                        Icons.badge_rounded,
-                        size: 60,
-                        color: AppColors.primary,
-                      ),
-                    ),
+                    Image.asset(AppAssets.name, height: 110, width: 110),
 
                     const SizedBox(height: AppDimensions.xl),
 

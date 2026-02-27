@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/app_colors.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/utils/dimensions.dart';
 import '../../../logic/blocs/dashboard_bloc.dart';
 import '../../../data/models/dashboard_models.dart';
+import '../games/game_detail_page.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -15,6 +17,7 @@ class DashboardPage extends StatelessWidget {
     double radius = 12,
     Color color = const Color(0xFF1E1E1E),
     String? label,
+    String? imagePath,
     IconData icon = Icons.image_rounded,
   }) {
     return Container(
@@ -25,24 +28,47 @@ class DashboardPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(color: Colors.white10),
       ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: Colors.white24, size: 28),
-          if (label != null) ...[
-            const SizedBox(height: 4),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white38, fontSize: 10),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (imagePath != null)
+              Image.asset(
+                imagePath,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Container(),
               ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (imagePath == null)
+                  Icon(icon, color: Colors.white24, size: 28),
+                if (label != null) ...[
+                  const SizedBox(height: 4),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: imagePath != null
+                            ? Colors.white
+                            : Colors.white38,
+                        fontSize: 10,
+                        fontWeight: imagePath != null
+                            ? FontWeight.bold
+                            : FontWeight.normal,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ],
-        ],
+        ),
       ),
     );
   }
@@ -295,51 +321,88 @@ class DashboardPage extends StatelessWidget {
   // Category Icons
   // ──────────────────────────────────────────────────────────────────────────
   Widget _buildCategories(BuildContext context, List<GameCategory> categories) {
-    final colors = [
-      const Color(0xFFE57373),
-      const Color(0xFF4FC3F7),
-      const Color(0xFFFFD54F),
-      const Color(0xFF81C784),
-      const Color(0xFFFF8A65),
+    // Map categories to images (placeholders for now)
+    final images = [
+      'assets/images/image1.jpg',
+      'assets/images/image2.jpg',
+      'assets/images/image3.jpg',
+      'assets/images/image4.jpg',
+      'assets/images/image5.jpg',
     ];
+
     return SizedBox(
-      height: 88,
+      height: 100,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppDimensions.md),
         itemCount: categories.length,
         itemBuilder: (_, i) {
           return Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: Column(
-              children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-                    color: colors[i % colors.length].withValues(alpha: 0.15),
-                    border: Border.all(
-                      color: colors[i % colors.length].withValues(alpha: 0.4),
-                    ),
-                  ),
-                  child: Center(
-                    child: Text(
-                      categories[i].icon,
-                      style: const TextStyle(fontSize: 26),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  categories[i].name,
-                  style: const TextStyle(color: Colors.white70, fontSize: 11),
-                ),
-              ],
+            padding: const EdgeInsets.only(right: 18),
+            child: _buildCategoryCard(
+              categories[i].name,
+              images[i % images.length],
             ),
           );
         },
       ),
+    );
+  }
+
+  Widget _buildCategoryCard(String name, String imagePath) {
+    return Column(
+      children: [
+        Container(
+          width: 48,
+          height: 60,
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(50),
+              topRight: Radius.circular(50),
+            ),
+            gradient: const LinearGradient(
+              begin: Alignment(-0.5, -1.0), // Approx 162.66deg
+              end: Alignment(0.5, 1.0),
+              colors: [Color(0xFFFFE684), Color(0xFF796B32)],
+              stops: [0.119, 0.9971],
+            ),
+          ),
+          padding: const EdgeInsets.all(1), // 1px border
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Color(0xFF1E1E1E),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(50),
+                topRight: Radius.circular(50),
+              ),
+            ),
+            child: ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(50),
+                topRight: Radius.circular(50),
+              ),
+              child: Image.asset(
+                imagePath,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Center(
+                    child: Icon(Icons.image, color: Colors.white24, size: 20),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          name,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
     );
   }
 
@@ -348,11 +411,12 @@ class DashboardPage extends StatelessWidget {
   // ──────────────────────────────────────────────────────────────────────────
   Widget _buildBannerCards(BuildContext context) {
     final bannerMeta = [
-      {'label': 'FIFA', 'color': const Color(0xFF1565C0)},
-      {'label': 'Indian Premier League', 'color': const Color(0xFF283593)},
+      {'label': 'FIFA', 'image': AppAssets.fifa},
+      {'label': 'Indian Premier League', 'image': AppAssets.ipl},
+      {'label': 'Sudoku', 'image': AppAssets.sudoku},
     ];
     return SizedBox(
-      height: 110,
+      height: 183,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppDimensions.md),
@@ -361,12 +425,10 @@ class DashboardPage extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.only(right: AppDimensions.sm),
             child: _imgBox(
-              width: 200,
-              height: 110,
-              color: bannerMeta[i]['color'] as Color,
-              label: bannerMeta[i]['label'] as String,
-              icon: Icons.sports_soccer_rounded,
-              radius: AppDimensions.radiusLg,
+              width: 324,
+              height: 183,
+              imagePath: bannerMeta[i]['image'] as String,
+              radius: 12,
             ),
           );
         },
@@ -390,21 +452,31 @@ class DashboardPage extends StatelessWidget {
         AppDimensions.sm,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center, // Center align
         children: [
           Text(
             title,
+            textAlign: TextAlign.center,
             style: TextStyle(
-              color: isGold ? AppColors.primary : Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
+              color: isGold ? const Color(0xFFDFC55C) : Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              fontStyle: FontStyle.italic,
+              height: 22 / 18,
             ),
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 2),
             Text(
               subtitle,
-              style: const TextStyle(color: Colors.white54, fontSize: 12),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 10,
+                fontWeight: FontWeight.w400,
+                fontStyle: FontStyle.italic,
+                height: 22 / 10,
+              ),
             ),
           ],
         ],
@@ -416,47 +488,60 @@ class DashboardPage extends StatelessWidget {
   // World of GB — 2-column grid with rect cards
   // ──────────────────────────────────────────────────────────────────────────
   Widget _buildWorldOfGbGrid(BuildContext context, List<GameItem> games) {
-    final gridItems = [
-      {'label': 'Rummy', 'color': const Color(0xFF6A1B9A), 'full': true},
-      {
-        'label': 'Cricket Games',
-        'color': const Color(0xFF1B5E20),
-        'full': false,
-      },
-      {'label': 'Lottery', 'color': const Color(0xFFE65100), 'full': false},
-    ];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppDimensions.md),
       child: Column(
         children: [
-          // Full-width Rummy card
-          _imgBox(
-            width: double.infinity,
-            height: 120,
-            color: gridItems[0]['color'] as Color,
-            label: 'Rummy',
-            icon: Icons.style_rounded,
+          // enter1
+          GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const GameDetailPage(
+                    title: 'Rummy',
+                    imagePath: AppAssets.enter1,
+                  ),
+                ),
+              );
+            },
+            child: _imgBox(
+              width: 330,
+              height: 121.91,
+              imagePath: AppAssets.enter1,
+              radius: 8,
+            ),
           ),
           const SizedBox(height: AppDimensions.sm),
-          // Two equal cards
+          // enter2 and enter3
           Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Expanded(
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const GameDetailPage(
+                        title: 'Cricket',
+                        imagePath: AppAssets.enter2,
+                      ),
+                    ),
+                  );
+                },
                 child: _imgBox(
-                  height: 100,
-                  color: gridItems[1]['color'] as Color,
-                  label: 'Cricket Games',
-                  icon: Icons.sports_cricket_rounded,
+                  width: 156,
+                  height: 120,
+                  imagePath: AppAssets.enter2,
+                  radius: 8,
                 ),
               ),
               const SizedBox(width: AppDimensions.sm),
-              Expanded(
-                child: _imgBox(
-                  height: 100,
-                  color: gridItems[2]['color'] as Color,
-                  label: 'Lottery',
-                  icon: Icons.confirmation_number_rounded,
-                ),
+              _imgBox(
+                width: 156,
+                height: 120,
+                imagePath: AppAssets.enter3,
+                radius: 8,
               ),
             ],
           ),
@@ -472,39 +557,17 @@ class DashboardPage extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppDimensions.md,
-        AppDimensions.md,
+        AppDimensions.sm, // Reduced top padding
         AppDimensions.md,
         0,
       ),
-      child: Stack(
-        children: [
-          _imgBox(
-            width: double.infinity,
-            height: 110,
-            color: const Color(0xFF4A2B0A),
-            icon: Icons.directions_run_rounded,
-            radius: AppDimensions.radiusLg,
-          ),
-          Positioned(
-            top: 10,
-            left: 12,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: Colors.black54,
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Text(
-                'Horse Racing',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
-        ],
+      child: Center(
+        child: _imgBox(
+          width: 330,
+          height: 121.91,
+          imagePath: AppAssets.enter4,
+          radius: 8,
+        ),
       ),
     );
   }
@@ -527,126 +590,136 @@ class DashboardPage extends StatelessWidget {
               Text(
                 'Fantasy Sports',
                 style: TextStyle(
-                  color: AppColors.primary,
+                  color: Color(0xFFDFC55C),
                   fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
+                  fontStyle: FontStyle.italic,
+                  height: 22 / 18,
                 ),
               ),
               SizedBox(height: 4),
               Text(
                 'Build your team. Play smart. Win real rewards.',
-                style: TextStyle(color: Colors.white54, fontSize: 12),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w400,
+                  fontStyle: FontStyle.italic,
+                  height: 22 / 10,
+                ),
               ),
             ],
           ),
         ),
         const SizedBox(height: AppDimensions.md),
-        // League Cards (horizontal scroll)
+        // League Cards (horizontal scroll) - Updated with fantacy images
         SizedBox(
-          height: 80,
-          child: ListView.builder(
+          height: 66,
+          child: ListView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: AppDimensions.md),
-            itemCount: state.leagues.length,
-            itemBuilder: (_, i) {
-              final isActive = i == state.selectedLeagueIndex;
-              return GestureDetector(
-                onTap: () {},
-                child: Padding(
-                  padding: const EdgeInsets.only(right: AppDimensions.sm),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    width: 130,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(
-                        AppDimensions.radiusMd,
-                      ),
-                      color: isActive ? Colors.white : AppColors.secondary,
-                      border: Border.all(
-                        color: isActive ? AppColors.primary : Colors.white12,
-                        width: isActive ? 2 : 1,
-                      ),
-                    ),
-                    child: Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          state.leagues[i].name,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: isActive ? Colors.black : Colors.white70,
-                            fontSize: 12,
-                            fontWeight: isActive
-                                ? FontWeight.bold
-                                : FontWeight.normal,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            },
+            children: [
+              _imgBox(
+                width: 140,
+                height: 66,
+                imagePath: AppAssets.fantacy1,
+                radius: 8,
+              ),
+              const SizedBox(width: AppDimensions.sm),
+              _imgBox(
+                width: 140,
+                height: 66,
+                imagePath: AppAssets.fantacy2,
+                radius: 8,
+              ),
+              const SizedBox(width: AppDimensions.sm),
+              _imgBox(
+                width: 140,
+                height: 66,
+                imagePath: AppAssets.fantacy3,
+                radius: 8,
+              ),
+            ],
           ),
         ),
         const SizedBox(height: AppDimensions.md),
-        // Ongoing / Upcoming Tabs
+        // Combined Card for Tabs and Matches
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppDimensions.md),
-          child: Container(
-            decoration: BoxDecoration(
-              color: AppColors.secondary,
-              borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-            ),
-            child: Row(
-              children: ['Ongoing', 'Upcoming'].asMap().entries.map((e) {
-                final isSelected = state.selectedMatchTab == e.key;
-                return Expanded(
-                  child: GestureDetector(
-                    onTap: () =>
-                        context.read<DashboardBloc>().add(TabChanged(e.key)),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.background
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(
-                          AppDimensions.radiusMd,
-                        ),
-                        border: isSelected
-                            ? Border.all(
-                                color: AppColors.primary.withValues(alpha: 0.4),
-                              )
-                            : null,
-                      ),
-                      child: Text(
-                        e.value,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: isSelected
-                              ? AppColors.primary
-                              : Colors.white54,
-                          fontWeight: isSelected
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                          fontSize: 13,
-                        ),
+          child: Center(
+            child: Container(
+              width: 327,
+              height: 300,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.white10, width: 1),
+                color: AppColors.secondary,
+              ),
+              child: Column(
+                children: [
+                  // Tab Bar Header
+                  Container(
+                    height: 40,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(color: Colors.white10, width: 1),
                       ),
                     ),
+                    child: Row(
+                      children: ['Ongoing', 'Upcoming'].asMap().entries.map((
+                        e,
+                      ) {
+                        final isSelected = state.selectedMatchTab == e.key;
+                        return Expanded(
+                          child: GestureDetector(
+                            onTap: () => context.read<DashboardBloc>().add(
+                              TabChanged(e.key),
+                            ),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? Colors.white.withValues(alpha: 0.05)
+                                    : Colors.transparent,
+                                borderRadius: e.key == 0
+                                    ? const BorderRadius.only(
+                                        topLeft: Radius.circular(8),
+                                      )
+                                    : const BorderRadius.only(
+                                        topRight: Radius.circular(8),
+                                      ),
+                              ),
+                              alignment: Alignment.center,
+                              child: Text(
+                                e.value,
+                                style: TextStyle(
+                                  color: isSelected
+                                      ? Colors.white
+                                      : Colors.white54,
+                                  fontWeight: isSelected
+                                      ? FontWeight.bold
+                                      : FontWeight.normal,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
                   ),
-                );
-              }).toList(),
+                  // Match Cards List inside fixed container
+                  Expanded(
+                    child: _buildMatchCards(
+                      state.selectedMatchTab == 0
+                          ? state.ongoingMatches
+                          : state.upcomingMatches,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: AppDimensions.sm),
-        // Match Cards
-        _buildMatchCards(
-          state.selectedMatchTab == 0
-              ? state.ongoingMatches
-              : state.upcomingMatches,
         ),
       ],
     );
@@ -654,95 +727,107 @@ class DashboardPage extends StatelessWidget {
 
   Widget _buildMatchCards(List<MatchCard> matches) {
     if (matches.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(AppDimensions.lg),
-        child: Center(
-          child: Text(
-            'No matches available',
-            style: TextStyle(color: Colors.white38),
-          ),
+      return const Center(
+        child: Text(
+          'No matches available',
+          style: TextStyle(color: Colors.white38),
         ),
       );
     }
     return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: AppDimensions.md),
+      padding: const EdgeInsets.all(16),
       itemCount: matches.length,
       itemBuilder: (_, i) {
         final m = matches[i];
-        return Container(
-          margin: const EdgeInsets.only(bottom: AppDimensions.sm),
-          padding: const EdgeInsets.all(AppDimensions.md),
-          decoration: BoxDecoration(
-            color: AppColors.secondary,
-            borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
-            border: Border.all(color: Colors.white10),
-          ),
-          child: Column(
-            children: [
-              Text(
-                m.date,
-                style: const TextStyle(color: Colors.white54, fontSize: 11),
-              ),
-              const SizedBox(height: AppDimensions.md),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _teamBadge(m.team1Short),
-                  Column(
-                    children: [
-                      const Text(
-                        'Match Starting In',
-                        style: TextStyle(color: Colors.white38, fontSize: 11),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        m.countdown,
-                        style: const TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
+        return Center(
+          child: Container(
+            width: 295,
+            height: 110,
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF1E1E1E),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white10),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  m.date,
+                  style: const TextStyle(color: Colors.white54, fontSize: 10),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _teamBadge(m.team1Short, isMi: true),
+                    Column(
+                      children: [
+                        const Text(
+                          'Match Starting In :',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w400,
+                            fontStyle: FontStyle.italic,
+                            height: 22 / 10,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  _teamBadge(m.team2Short),
-                ],
-              ),
-            ],
+                        const SizedBox(height: 4),
+                        Text(
+                          m.countdown,
+                          style: const TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 16, // Keeping it 16 for space, but gold
+                            fontWeight: FontWeight.w600,
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                      ],
+                    ),
+                    _teamBadge(m.team2Short, isCsk: true),
+                  ],
+                ),
+              ],
+            ),
           ),
         );
       },
     );
   }
 
-  Widget _teamBadge(String shortName) {
+  Widget _teamBadge(String shortName, {bool isMi = false, bool isCsk = false}) {
     return Column(
       children: [
         Container(
-          width: 52,
-          height: 52,
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: AppColors.background,
-            border: Border.all(color: AppColors.primary.withValues(alpha: 0.4)),
+            color: Colors.white,
+            border: Border.all(color: Colors.white10),
           ),
-          child: Center(
-            child: Text(
-              shortName,
-              style: const TextStyle(
-                color: AppColors.primary,
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-              ),
+          padding: const EdgeInsets.all(4),
+          child: ClipOval(
+            child: Image.asset(
+              isMi
+                  ? AppAssets.mi
+                  : isCsk
+                  ? AppAssets.csk
+                  : AppAssets.logo,
+              fit: BoxFit.contain,
             ),
           ),
         ),
         const SizedBox(height: 4),
         Text(
           shortName,
-          style: const TextStyle(color: Colors.white70, fontSize: 12),
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+          ),
         ),
       ],
     );
@@ -753,77 +838,67 @@ class DashboardPage extends StatelessWidget {
   // ──────────────────────────────────────────────────────────────────────────
   Widget _buildGameCenter(BuildContext context) {
     final buttons = [
-      {'label': 'Leader\nBoard', 'icon': Icons.leaderboard_rounded},
-      {'label': 'Wallet', 'icon': Icons.account_balance_wallet_rounded},
-      {'label': 'Game\nHistory', 'icon': Icons.history_rounded},
-      {'label': 'Levels', 'icon': Icons.military_tech_rounded},
+      {'label': 'Leader\nboard'},
+      {'label': 'Wallet'},
+      {'label': 'Game\nHistory'},
+      {'label': 'Levels'},
     ];
     return Padding(
       padding: const EdgeInsets.all(AppDimensions.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          ...[
-            const Text(
-              'Game Center',
-              style: TextStyle(
-                color: AppColors.primary,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+          const Text(
+            'Game Center',
+            style: TextStyle(
+              color: Color(0xFFDFC55C),
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              fontStyle: FontStyle.italic,
+              height: 22 / 18,
             ),
-            const SizedBox(height: 4),
-            const Text(
-              'Manage everything you need, right here.',
-              style: TextStyle(color: Colors.white54, fontSize: 12),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Manage everything you need, right here.',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 10,
+              fontWeight: FontWeight.w400,
+              fontStyle: FontStyle.italic,
+              height: 22 / 10,
             ),
-          ],
+          ),
           const SizedBox(height: AppDimensions.md),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              vertical: AppDimensions.md,
-              horizontal: AppDimensions.sm,
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.secondary,
-              borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: buttons.map((b) {
-                return GestureDetector(
-                  onTap: () {},
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          gradient: AppColors.primaryGradient,
-                          borderRadius: BorderRadius.circular(
-                            AppDimensions.radiusMd,
-                          ),
-                        ),
-                        child: Icon(
-                          b['icon'] as IconData,
-                          color: Colors.black,
-                          size: 26,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        b['label'] as String,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 10,
-                        ),
-                      ),
-                    ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: buttons.map((b) {
+              return GestureDetector(
+                onTap: () {},
+                child: Container(
+                  width: 72,
+                  height: 84,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFDFC55C),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: Colors.white10, width: 1),
                   ),
-                );
-              }).toList(),
-            ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    b['label']!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      fontStyle: FontStyle.italic,
+                      height: 14 / 12,
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
           ),
         ],
       ),
@@ -843,7 +918,7 @@ class DashboardPage extends StatelessWidget {
           color: AppColors.secondary,
           borderRadius: BorderRadius.circular(AppDimensions.radiusLg),
           border: Border.all(
-            color: AppColors.primary.withValues(alpha: 0.3),
+            color: const Color(0xFFDFC55C).withValues(alpha: 0.3),
             width: 1,
           ),
         ),
@@ -851,9 +926,11 @@ class DashboardPage extends StatelessWidget {
           child: Text(
             'Promotional Space',
             style: TextStyle(
-              color: AppColors.primary,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+              color: Color(0xFFDFC55C),
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              fontStyle: FontStyle.italic,
+              height: 22 / 18,
             ),
           ),
         ),
@@ -865,16 +942,6 @@ class DashboardPage extends StatelessWidget {
   // Pure Luck — 4-per-row grid, 2 rows
   // ──────────────────────────────────────────────────────────────────────────
   Widget _buildPureLuck(BuildContext context, List<GameItem> games) {
-    final colors = [
-      const Color(0xFF1A237E),
-      const Color(0xFF880E4F),
-      const Color(0xFF1B5E20),
-      const Color(0xFF4A148C),
-      const Color(0xFF0D47A1),
-      const Color(0xFF1B5E20),
-      const Color(0xFFB71C1C),
-      const Color(0xFF006064),
-    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -882,52 +949,104 @@ class DashboardPage extends StatelessWidget {
         const Text(
           'Pure Luck - Instant results.',
           style: TextStyle(
-            color: AppColors.primary,
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
+            color: Color(0xFFDFC55C),
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            fontStyle: FontStyle.italic,
+            height: 22 / 18,
           ),
         ),
         const SizedBox(height: 4),
         const Text(
           'No strategy. Just spin and see',
-          style: TextStyle(color: Colors.white54, fontSize: 12),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 10,
+            fontWeight: FontWeight.w400,
+            fontStyle: FontStyle.italic,
+            height: 22 / 10,
+          ),
         ),
         const SizedBox(height: AppDimensions.md),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppDimensions.md),
-          child: GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-              childAspectRatio: 0.85,
-            ),
-            itemCount: games.length,
-            itemBuilder: (_, i) {
-              return Column(
+          child: Column(
+            children: [
+              // Row 1: game1 to game4
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Expanded(
-                    child: _imgBox(
-                      color: i < colors.length
-                          ? colors[i]
-                          : AppColors.secondary,
-                      label: games[i].name,
-                      radius: AppDimensions.radiusMd,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    games[i].label ?? '',
-                    style: const TextStyle(color: Colors.white38, fontSize: 9),
-                  ),
+                  _buildPureLuckTile(AppAssets.game1, 'Game 01'),
+                  _buildPureLuckTile(AppAssets.game2, 'Game 02'),
+                  _buildPureLuckTile(AppAssets.game3, 'Game 03'),
+                  _buildPureLuckTile(AppAssets.game4, 'Game 04'),
                 ],
-              );
-            },
+              ),
+              const SizedBox(height: 12),
+              // Row 2: game5 to game8
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildPureLuckTile(AppAssets.game5, 'Game 05'),
+                  _buildPureLuckTile(AppAssets.game6, 'Game 06'),
+                  _buildPureLuckTile(AppAssets.game7, 'Game 07'),
+                  _buildPureLuckTile(AppAssets.game8, 'Game 08'),
+                ],
+              ),
+            ],
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildPureLuckTile(String imagePath, String label) {
+    return Column(
+      children: [
+        _buildPureLuckCard(imagePath),
+        const SizedBox(height: 6),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 10,
+            fontWeight: FontWeight.w400,
+            fontStyle: FontStyle.italic,
+            height: 22 / 10,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPureLuckCard(String imagePath) {
+    return Container(
+      width: 72,
+      height: 84,
+      padding: const EdgeInsets.all(1), // 1px border width
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        gradient: const LinearGradient(
+          begin: Alignment(-0.5, -1.0), // ~162.66deg
+          end: Alignment(0.5, 1.0),
+          colors: [Color(0xFFFFE684), Color(0xFF796B32)],
+          stops: [0.119, 0.9971],
+        ),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF1E1E1E),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            imagePath,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => Container(),
+          ),
+        ),
+      ),
     );
   }
 

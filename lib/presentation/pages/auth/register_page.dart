@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/constants/app_assets.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/utils/dimensions.dart';
@@ -32,11 +33,7 @@ class _RegisterPageState extends State<RegisterPage> {
               children: [
                 const SizedBox(height: AppDimensions.xxl),
                 // Icon (Placeholder for the phone/message icon in Image 5)
-                const Icon(
-                  Icons.phonelink_setup_rounded,
-                  size: 80,
-                  color: AppColors.primary,
-                ),
+                Image.asset(AppAssets.mobile, height: 110, width: 110),
                 const SizedBox(height: AppDimensions.xl),
                 const Text(
                   AppStrings.verifyAndPlay,
